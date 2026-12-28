@@ -1,0 +1,36 @@
+# Nébula Estética — Dashboard demo
+
+Prototipo de dashboard comercial basado en la referencia visual proporcionada. Hecho con HTML5, CSS3 y JavaScript nativo, sin dependencias ni compilación.
+
+## Ejecutar
+
+Abre `index.html` en un navegador, o inicia un servidor estático:
+
+```bash
+python -m http.server 8000
+```
+
+Visita http://localhost:8000.
+
+## Funcionalidades
+
+- Indicadores de leads válidos, contactados y citas agendadas.
+- Embudo de conversión calculado a partir de los indicadores.
+- Selector de fechas (7, 30 o 90 días) con datos simulados.
+- Diseño adaptable y menú móvil.
+- La navegación lateral es representativa; los demás módulos no están implementados.
+
+## Publicar en GitHub Pages
+
+1. Crea un repositorio y sube los archivos a la rama `main`.
+2. En GitHub, abre Settings → Pages.
+3. En Build and deployment, selecciona Deploy from a branch.
+4. Elige `main` y `/(root)`, y guarda.
+
+## Estructura
+
+- `index.html`: contenido y estructura semántica.
+- `styles.css`: diseño y adaptación a pantallas.
+- `app.js`: filtros, métricas, menú y avisos de módulos.
+
+Los datos son ficticios. No hay autenticación, base de datos ni integración con servicios externos.
