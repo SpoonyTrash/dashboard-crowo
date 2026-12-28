@@ -83,10 +83,15 @@ overlay.addEventListener('click', closeMenu);
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && mobile.matches && mobileOpen) closeMenu();
 });
-mobile.addEventListener('change', () => {
+function onViewportChange() {
   mobileOpen = false;
   syncMenu();
-});
+}
+if (typeof mobile.addEventListener === 'function') {
+  mobile.addEventListener('change', onViewportChange);
+} else if (typeof mobile.addListener === 'function') {
+  mobile.addListener(onViewportChange);
+}
 syncMenu();
 const dialog = document.querySelector('#module-dialog');
 document.querySelectorAll('[data-section]').forEach(button => {
@@ -96,13 +101,8 @@ document.querySelectorAll('[data-section]').forEach(button => {
     dialog.showModal();
   });
 });
-renderDashboard(period.value);
-
-
 const dashboardLink = document.querySelector('#dashboard-link');
 const editLink = document.querySelector('#edit-data-link');
-const dashboardContent = document.querySelector('#dashboard-content');
-const editorContent = document.querySelector('#editor-content');
 const dashboardPeriod = document.querySelector('#dashboard-period');
 const viewTitle = document.querySelector('#view-title');
 const editPeriod = document.querySelector('#edit-period');
@@ -121,33 +121,39 @@ function fillEditor() {
   setFeedback();
 }
 
-function showView(view) {
+let currentView;
+function syncRoute(focusHeading = false) {
+  const view = window.location.hash === '#editor-content' ? 'editor' : 'dashboard';
   const editing = view === 'editor';
-  dashboardContent.hidden = editing;
   dashboardPeriod.hidden = editing;
-  editorContent.hidden = !editing;
   dashboardLink.classList.toggle('active', !editing);
   editLink.classList.toggle('active', editing);
   dashboardLink.removeAttribute('aria-current');
   editLink.removeAttribute('aria-current');
   (editing ? editLink : dashboardLink).setAttribute('aria-current', 'page');
   viewTitle.textContent = editing ? 'Editar datos' : 'Dashboard';
-  if (editing) {
+  if (editing && currentView !== view) {
     editPeriod.value = period.value;
     fillEditor();
-  } else {
+  } else if (!editing) {
     renderDashboard(period.value);
   }
-  if (mobile.matches) toggleMenu(false);
-  viewTitle.focus();
+  currentView = view;
+  if (focusHeading) {
+    if (mobile.matches) toggleMenu(false);
+    viewTitle.focus({ preventScroll: true });
+  }
 }
 
-dashboardLink.addEventListener('click', event => {
-  event.preventDefault();
-  showView('dashboard');
+// La navegación usa href y :target. El script sincroniza el estado,
+// las cifras y el título, incluso al entrar por enlace directo o volver atrás.
+window.addEventListener('hashchange', () => syncRoute(true));
+[dashboardLink, editLink].forEach(link => {
+  link.addEventListener('click', () => {
+    if (mobile.matches) toggleMenu(false);
+  });
 });
-editLink.addEventListener('click', () => showView('editor'));
-document.querySelector('#back-to-dashboard').addEventListener('click', () => showView('dashboard'));
+syncRoute();
 editPeriod.addEventListener('change', fillEditor);
 form.addEventListener('input', () => setFeedback());
 form.addEventListener('submit', event => {
