@@ -21,6 +21,7 @@
     <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 11.2 19a19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2 4.2 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7l.5 3.2a2 2 0 0 1-.6 2.1L7.6 10.3a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.6l3.2.5a2 2 0 0 1 1.8 2Z"/></symbol>
     <symbol id="i-calendar-check" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></symbol>
     <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20H4V4h11m-5 11 1-4 8-8 3 3-8 8-4 1Zm7-10 3 3"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
   </svg>
   <div class="app">
@@ -30,7 +31,8 @@
         <button class="sidebar-close" aria-label="Cerrar menú lateral" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
       </div>
       <nav class="navigation" aria-label="Navegación">
-        <a class="nav-link active" href="#dashboard" aria-current="page"><svg aria-hidden="true"><use href="#i-grid"/></svg>Dashboard</a>
+        <a id="dashboard-link" class="nav-link active" href="#dashboard" aria-current="page"><svg aria-hidden="true"><use href="#i-grid"/></svg>Dashboard</a>
+        <button class="nav-link" id="edit-data-link" type="button"><svg aria-hidden="true"><use href="#i-edit"/></svg>Editar datos</button>
         <button class="nav-link" data-section="Conversations"><svg aria-hidden="true"><use href="#i-chat"/></svg>Conversations</button>
         <button class="nav-link" data-section="Calendars"><svg aria-hidden="true"><use href="#i-calendar"/></svg>Calendars</button>
         <button class="nav-link" data-section="Contacts"><svg aria-hidden="true"><use href="#i-contact"/></svg>Contacts</button>
@@ -42,9 +44,9 @@
       <header class="topbar">
         <div class="header-title">
           <button class="menu-button" aria-label="Ocultar menú lateral" title="Ocultar menú lateral" aria-controls="sidebar" aria-expanded="true" type="button"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
-          <h1>Dashboard</h1>
+          <h1 id="view-title" tabindex="-1">Dashboard</h1>
         </div>
-        <label class="period">
+        <label class="period" id="dashboard-period">
           <svg aria-hidden="true"><use href="#i-calendar"/></svg>
           <select id="period" aria-label="Periodo de consulta">
             <option value="7">Last 7 days</option>
@@ -54,7 +56,7 @@
           <svg class="chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
         </label>
       </header>
-      <div class="content">
+      <div class="content" id="dashboard-content">
         <h2>Rendimiento comercial</h2>
         <section class="metrics" aria-label="Indicadores comerciales" aria-live="polite">
           <article class="metric">
@@ -89,6 +91,43 @@
               <span class="funnel-value">58 (29%)</span>
             </div>
           </div>
+        </section>
+      </div>
+      <div class="content" id="editor-content" hidden>
+        <section class="editor-panel" aria-labelledby="editor-title">
+          <h2 id="editor-title">Datos del dashboard</h2>
+          <p class="editor-intro">Selecciona un período y actualiza sus indicadores comerciales.</p>
+          <form id="data-form" class="data-form">
+            <label class="editor-field" for="edit-period">
+              <span>Período</span>
+              <select id="edit-period" name="period">
+                <option value="7">Últimos 7 días</option>
+                <option value="30" selected>Últimos 30 días</option>
+                <option value="90">Últimos 90 días</option>
+              </select>
+            </label>
+            <div class="editor-fields">
+              <label class="editor-field" for="edit-leads">
+                <span>Leads válidos</span>
+                <input id="edit-leads" name="leads" type="number" inputmode="numeric" min="0" step="1" max="9007199254740991" required>
+              </label>
+              <label class="editor-field" for="edit-contacted">
+                <span>Contactados</span>
+                <input id="edit-contacted" name="contacted" type="number" inputmode="numeric" min="0" step="1" max="9007199254740991" required>
+              </label>
+              <label class="editor-field" for="edit-appointments">
+                <span>Citas agendadas</span>
+                <input id="edit-appointments" name="appointments" type="number" inputmode="numeric" min="0" step="1" max="9007199254740991" required>
+              </label>
+            </div>
+            <p class="editor-hint">Las citas no pueden superar los contactados, ni los contactados a los leads válidos.</p>
+            <div class="editor-actions">
+              <button class="primary-button" type="submit">Guardar cambios</button>
+              <button class="secondary-button" id="back-to-dashboard" type="button">Ver dashboard</button>
+            </div>
+            <p class="editor-feedback" id="editor-feedback" role="status" aria-live="polite"></p>
+          </form>
+          <p class="editor-note">Los datos se guardan en este navegador. No se sincronizan con otros dispositivos.</p>
         </section>
       </div>
     </main>
