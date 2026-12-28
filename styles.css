@@ -2,7 +2,7 @@
   color-scheme: light;
   font-family: Inter, "Segoe UI", Arial, sans-serif;
   color: #182231;
-  background: #a4c1df;
+  background: #f7fafc;
   font-synthesis: none;
   --sidebar: #1c2634;
   --blue: #1566c4;
@@ -13,10 +13,7 @@ body {
   margin: 0;
   min-height: 100vh;
   min-height: 100dvh;
-  padding: clamp(12px, 2.2vw, 30px);
-  display: grid;
-  place-items: center;
-  background: linear-gradient(135deg, #c6def1, #8ab2db 47%, #759ac2 100%);
+  background: #f7fafc;
 }
 button, select { font: inherit; }
 button, a, select { -webkit-tap-highlight-color: transparent; }
@@ -27,16 +24,15 @@ svg { width: 22px; height: 22px; flex-shrink: 0; fill: none; stroke: currentColo
 .app {
   display: grid;
   grid-template-columns: clamp(200px, 21%, 250px) minmax(0, 1fr);
-  width: min(100%, 1350px);
-  min-height: min(650px, calc(100dvh - 44px));
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
   background: #f7fafc;
-  border: 1px solid rgba(255,255,255,.8);
-  border-radius: 22px;
-  overflow: hidden;
-  box-shadow: 0 22px 60px #1c477346;
+
 }
-.sidebar { background: var(--sidebar); padding: 32px 10px 24px; color: #f7faff; display: flex; flex-direction: column; gap: 24px; }
-.workspace-label { background: #2b3645; border: 1px solid #46505e; border-radius: 9px; padding: 10px 12px; font-size: 13px; font-weight: 650; white-space: nowrap; }
+.sidebar { min-width: 0; background: var(--sidebar); padding: 32px 10px 24px; color: #f7faff; display: flex; flex-direction: column; gap: 24px; }
+.sidebar-heading { display: flex; align-items: center; gap: 8px; }
+.workspace-label { flex: 1; background: #2b3645; border: 1px solid #46505e; border-radius: 9px; padding: 10px 12px; font-size: 13px; font-weight: 650; white-space: nowrap; }
 .navigation { display: flex; flex-direction: column; gap: 5px; }
 .nav-link { appearance: none; border: 0; background: transparent; text-decoration: none; color: #eff4fb; width: 100%; display: flex; align-items: center; text-align: left; gap: 15px; padding: 12px 14px; font-size: 15px; font-weight: 500; border-radius: 8px; line-height: 1.3; transition: background .15s; }
 .nav-link svg { width: 19px; height: 19px; }
@@ -72,7 +68,14 @@ h1 { font-size: clamp(23px, 2.4vw, 30px); letter-spacing: -.045em; font-weight: 
 .bar-contacted { background: #2381dd; }
 .bar-appointments { background: #80bff5; }
 .funnel-value { white-space: nowrap; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.menu-button { display: none; }
+.menu-button, .sidebar-close { display: grid; place-items: center; background: #fff; border: 1px solid var(--border); border-radius: 8px; color: #1d3f60; width: 36px; height: 36px; padding: 0; flex-shrink: 0; }
+.menu-button:hover { background: #e5eff9; }
+.sidebar-close { display: none; background: transparent; color: #fff; border-color: #46505e; width: 32px; height: 32px; }
+.sidebar-close:hover { background: #324256; }
+@media (min-width: 801px) {
+  .app.sidebar-collapsed { grid-template-columns: minmax(0, 1fr); }
+  .app.sidebar-collapsed .sidebar { display: none; }
+}
 .overlay[hidden] { display: none; }
 dialog { border: 1px solid var(--border); border-radius: 14px; max-width: min(420px, calc(100vw - 32px)); padding: 25px; color: #182231; box-shadow: 0 14px 50px #18223140; }
 dialog::backdrop { background: #0d20377a; }
@@ -93,12 +96,11 @@ dialog p { line-height: 1.5; }
   .funnel-value, .funnel-label { font-size: 14px; }
 }
 @media (max-width: 800px) {
-  body { padding: 12px; }
-  .app { grid-template-columns: minmax(0, 1fr); min-height: calc(100dvh - 24px); border-radius: 16px; }
-  .sidebar { position: fixed; inset: 0 auto 0 0; z-index: 20; width: 240px; padding: 24px 12px; transform: translateX(-110%); visibility: hidden; transition: transform .2s, visibility .2s; }
+  .app { grid-template-columns: minmax(0, 1fr); }
+  .sidebar { position: fixed; inset: 0 auto 0 0; z-index: 20; width: min(280px, 90vw); padding: 24px 12px; overflow-y: auto; transform: translateX(-110%); visibility: hidden; transition: transform .2s, visibility .2s; }
   .sidebar.open { transform: translateX(0); visibility: visible; }
   .overlay { position: fixed; inset: 0; z-index: 19; background: #17233380; border: 0; }
-  .menu-button { display: grid; place-items: center; background: #fff; border: 1px solid var(--border); border-radius: 8px; color: #1d3f60; width: 36px; height: 36px; padding: 0; }
+  .sidebar-close { display: grid; }
   .topbar { padding: 12px 14px; }
   .content { padding: 18px 14px; }
 }
