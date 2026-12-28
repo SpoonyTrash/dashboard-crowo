@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#1d2735">
   <meta name="description" content="Dashboard demo de rendimiento comercial de Nébula Estética.">
   <title>Nébula Estética | Dashboard</title>
-  <link rel="stylesheet" href="styles.css">
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=3">
+  <script src="app.js?v=3" defer></script>
 </head>
 <body>
   <svg class="icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -32,7 +32,7 @@
       </div>
       <nav class="navigation" aria-label="Navegación">
         <a id="dashboard-link" class="nav-link active" href="#dashboard" aria-current="page"><svg aria-hidden="true"><use href="#i-grid"/></svg>Dashboard</a>
-        <button class="nav-link" id="edit-data-link" type="button"><svg aria-hidden="true"><use href="#i-edit"/></svg>Editar datos</button>
+        <a class="nav-link" id="edit-data-link" href="#editor-content"><svg aria-hidden="true"><use href="#i-edit"/></svg>Editar datos</a>
         <button class="nav-link" data-section="Conversations"><svg aria-hidden="true"><use href="#i-chat"/></svg>Conversations</button>
         <button class="nav-link" data-section="Calendars"><svg aria-hidden="true"><use href="#i-calendar"/></svg>Calendars</button>
         <button class="nav-link" data-section="Contacts"><svg aria-hidden="true"><use href="#i-contact"/></svg>Contacts</button>
@@ -56,6 +56,44 @@
           <svg class="chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
         </label>
       </header>
+      <div class="content" id="editor-content">
+        <section class="editor-panel" aria-labelledby="editor-title">
+          <h2 id="editor-title">Datos del dashboard</h2>
+          <p class="editor-intro">Selecciona un período y actualiza sus indicadores comerciales.</p>
+          <noscript><p class="editor-feedback" data-type="warning">Activa JavaScript para editar y guardar los indicadores.</p></noscript>
+          <form id="data-form" class="data-form">
+            <label class="editor-field" for="edit-period">
+              <span>Período</span>
+              <select id="edit-period" name="period">
+                <option value="7">Últimos 7 días</option>
+                <option value="30" selected>Últimos 30 días</option>
+                <option value="90">Últimos 90 días</option>
+              </select>
+            </label>
+            <div class="editor-fields">
+              <label class="editor-field" for="edit-leads">
+                <span>Leads válidos</span>
+                <input id="edit-leads" name="leads" type="number" inputmode="numeric" min="0" step="1" max="9007199254740991" required>
+              </label>
+              <label class="editor-field" for="edit-contacted">
+                <span>Contactados</span>
+                <input id="edit-contacted" name="contacted" type="number" inputmode="numeric" min="0" step="1" max="9007199254740991" required>
+              </label>
+              <label class="editor-field" for="edit-appointments">
+                <span>Citas agendadas</span>
+                <input id="edit-appointments" name="appointments" type="number" inputmode="numeric" min="0" step="1" max="9007199254740991" required>
+              </label>
+            </div>
+            <p class="editor-hint">Las citas no pueden superar los contactados, ni los contactados a los leads válidos.</p>
+            <div class="editor-actions">
+              <button class="primary-button" type="submit">Guardar cambios</button>
+              <a class="secondary-button" id="back-to-dashboard" href="#dashboard">Ver dashboard</a>
+            </div>
+            <p class="editor-feedback" id="editor-feedback" role="status" aria-live="polite"></p>
+          </form>
+          <p class="editor-note">Los datos se guardan en este navegador. No se sincronizan con otros dispositivos.</p>
+        </section>
+      </div>
       <div class="content" id="dashboard-content">
         <h2>Rendimiento comercial</h2>
         <section class="metrics" aria-label="Indicadores comerciales" aria-live="polite">
@@ -91,43 +129,6 @@
               <span class="funnel-value">58 (29%)</span>
             </div>
           </div>
-        </section>
-      </div>
-      <div class="content" id="editor-content" hidden>
-        <section class="editor-panel" aria-labelledby="editor-title">
-          <h2 id="editor-title">Datos del dashboard</h2>
-          <p class="editor-intro">Selecciona un período y actualiza sus indicadores comerciales.</p>
-          <form id="data-form" class="data-form">
-            <label class="editor-field" for="edit-period">
-              <span>Período</span>
-              <select id="edit-period" name="period">
-                <option value="7">Últimos 7 días</option>
-                <option value="30" selected>Últimos 30 días</option>
-                <option value="90">Últimos 90 días</option>
-              </select>
-            </label>
-            <div class="editor-fields">
-              <label class="editor-field" for="edit-leads">
-                <span>Leads válidos</span>
-                <input id="edit-leads" name="leads" type="number" inputmode="numeric" min="0" step="1" max="9007199254740991" required>
-              </label>
-              <label class="editor-field" for="edit-contacted">
-                <span>Contactados</span>
-                <input id="edit-contacted" name="contacted" type="number" inputmode="numeric" min="0" step="1" max="9007199254740991" required>
-              </label>
-              <label class="editor-field" for="edit-appointments">
-                <span>Citas agendadas</span>
-                <input id="edit-appointments" name="appointments" type="number" inputmode="numeric" min="0" step="1" max="9007199254740991" required>
-              </label>
-            </div>
-            <p class="editor-hint">Las citas no pueden superar los contactados, ni los contactados a los leads válidos.</p>
-            <div class="editor-actions">
-              <button class="primary-button" type="submit">Guardar cambios</button>
-              <button class="secondary-button" id="back-to-dashboard" type="button">Ver dashboard</button>
-            </div>
-            <p class="editor-feedback" id="editor-feedback" role="status" aria-live="polite"></p>
-          </form>
-          <p class="editor-note">Los datos se guardan en este navegador. No se sincronizan con otros dispositivos.</p>
         </section>
       </div>
     </main>
