@@ -14,11 +14,11 @@ Visita http://localhost:8000.
 
 ## Funcionalidades
 
-- Indicadores de leads válidos, contactados y citas agendadas.
+- Indicadores de leads válidos, contactados, citas agendadas, tiempo promedio de primera respuesta y tiempo promedio de agendamiento.
 - Embudo de conversión calculado a partir de los indicadores.
 - Selector de fechas (7, 30 o 90 días) con datos simulados.
 - Diseño de pantalla completa sin marco exterior y menú lateral plegable en escritorio y móvil.
-- Sección **Editar datos** para modificar los tres indicadores de cada período (7, 30 o 90 días). Valida el orden del embudo y guarda las cifras en localStorage.
+- Sección **Editar datos** para modificar los cinco indicadores de cada período (7, 30 o 90 días). Valida el orden del embudo y guarda las cifras en localStorage. Los tiempos se introducen en segundos y se muestran en horas, minutos y segundos según su duración. Las ediciones de versiones anteriores se conservan.
 - Los datos guardados permanecen en el mismo navegador al recargar; no se comparten entre usuarios ni dispositivos.
 - Los demás módulos de navegación son representativos y no están implementados.
 
