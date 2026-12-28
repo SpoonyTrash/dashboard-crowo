@@ -19,30 +19,61 @@ function renderDashboard(days) {
 }
 period.addEventListener('change', () => renderDashboard(period.value));
 
+const app = document.querySelector('.app');
 const sidebar = document.querySelector('#sidebar');
 const menu = document.querySelector('.menu-button');
+const closeButton = document.querySelector('.sidebar-close');
 const overlay = document.querySelector('.overlay');
-function toggleMenu(open) {
-  sidebar.classList.toggle('open', open);
-  menu.setAttribute('aria-expanded', String(open));
-  menu.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
-  overlay.hidden = !open;
+const mobile = window.matchMedia('(max-width: 800px)');
+let desktopOpen = true;
+let mobileOpen = false;
+
+function isMenuOpen() {
+  return mobile.matches ? mobileOpen : desktopOpen;
 }
-menu.addEventListener('click', () => toggleMenu(!sidebar.classList.contains('open')));
-overlay.addEventListener('click', () => { toggleMenu(false); menu.focus(); });
+
+function syncMenu() {
+  const open = isMenuOpen();
+  app.classList.toggle('sidebar-collapsed', !open);
+  sidebar.classList.toggle('open', mobile.matches && open);
+  sidebar.inert = !open;
+  menu.setAttribute('aria-expanded', String(open));
+  const label = open ? 'Ocultar menú lateral' : 'Mostrar menú lateral';
+  menu.setAttribute('aria-label', label);
+  menu.title = label;
+  overlay.hidden = !(mobile.matches && open);
+}
+
+function toggleMenu(open) {
+  if (mobile.matches) mobileOpen = open;
+  else desktopOpen = open;
+  syncMenu();
+  if (mobile.matches && open) closeButton.focus();
+}
+
+function closeMenu() {
+  toggleMenu(false);
+  menu.focus();
+}
+
+menu.addEventListener('click', () => toggleMenu(!isMenuOpen()));
+closeButton.addEventListener('click', closeMenu);
+overlay.addEventListener('click', closeMenu);
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && sidebar.classList.contains('open')) {
-    toggleMenu(false); menu.focus();
-  }
+  if (e.key === 'Escape' && mobile.matches && mobileOpen) closeMenu();
 });
-window.matchMedia('(min-width: 801px)').addEventListener('change', e => {
-  if (e.matches) toggleMenu(false);
+mobile.addEventListener('change', () => {
+  mobileOpen = false;
+  syncMenu();
 });
-document.querySelector('.nav-link.active').addEventListener('click', () => toggleMenu(false));
+document.querySelector('.nav-link.active').addEventListener('click', () => {
+  if (mobile.matches) closeMenu();
+});
+syncMenu();
 const dialog = document.querySelector('#module-dialog');
 document.querySelectorAll('[data-section]').forEach(button => {
   button.addEventListener('click', () => {
-    toggleMenu(false);
+    if (mobile.matches) toggleMenu(false);
     document.querySelector('#module-title').textContent = button.dataset.section;
     dialog.showModal();
   });
