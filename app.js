@@ -1,16 +1,37 @@
-// Datos de demostración; no existe conexión a un CRM.
-const demo = {
+// Valores iniciales de demostración. El almacenamiento es local al navegador.
+const defaults = {
   7: [48, 46, 15],
   30: [200, 196, 58],
   90: [600, 576, 178]
 };
+const storageKey = 'crowo.dashboard.metrics.v1';
+function validValues(values) {
+  return Array.isArray(values) && values.length === 3 &&
+    values.every(value => Number.isSafeInteger(value) && value >= 0) &&
+    values[2] <= values[1] && values[1] <= values[0];
+}
+
+function loadData() {
+  const result = Object.fromEntries(Object.entries(defaults).map(([key, values]) => [key, [...values]]));
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey));
+    for (const key of Object.keys(result)) {
+      if (validValues(saved?.[key])) result[key] = saved[key];
+    }
+  } catch {
+    // Si el almacenamiento no está disponible, se usan los valores iniciales.
+  }
+  return result;
+}
+
+const data = loadData();
 const period = document.querySelector('#period');
 const metrics = ['#leads', '#contacted', '#appointments'];
 const rows = [...document.querySelectorAll('.funnel-row')];
 function renderDashboard(days) {
-  const values = demo[days] || demo[30];
+  const values = data[days] || data[30];
   values.forEach((count, i) => {
-    const percentage = Math.round(count / values[0] * 100);
+    const percentage = values[0] > 0 ? Math.round(count / values[0] * 100) : 0;
     document.querySelector(metrics[i]).textContent = count;
     rows[i].querySelector('.bar').style.setProperty('--percent', percentage + '%');
     rows[i].querySelector('.bar').setAttribute('aria-valuenow', percentage);
@@ -66,9 +87,6 @@ mobile.addEventListener('change', () => {
   mobileOpen = false;
   syncMenu();
 });
-document.querySelector('.nav-link.active').addEventListener('click', () => {
-  if (mobile.matches) closeMenu();
-});
 syncMenu();
 const dialog = document.querySelector('#module-dialog');
 document.querySelectorAll('[data-section]').forEach(button => {
@@ -79,3 +97,73 @@ document.querySelectorAll('[data-section]').forEach(button => {
   });
 });
 renderDashboard(period.value);
+
+
+const dashboardLink = document.querySelector('#dashboard-link');
+const editLink = document.querySelector('#edit-data-link');
+const dashboardContent = document.querySelector('#dashboard-content');
+const editorContent = document.querySelector('#editor-content');
+const dashboardPeriod = document.querySelector('#dashboard-period');
+const viewTitle = document.querySelector('#view-title');
+const editPeriod = document.querySelector('#edit-period');
+const form = document.querySelector('#data-form');
+const editInputs = ['#edit-leads', '#edit-contacted', '#edit-appointments'].map(selector => document.querySelector(selector));
+const feedback = document.querySelector('#editor-feedback');
+
+function setFeedback(message = '', type = 'success') {
+  feedback.textContent = message;
+  feedback.dataset.type = type;
+}
+
+function fillEditor() {
+  const values = data[editPeriod.value] || data[30];
+  editInputs.forEach((input, index) => { input.value = values[index]; });
+  setFeedback();
+}
+
+function showView(view) {
+  const editing = view === 'editor';
+  dashboardContent.hidden = editing;
+  dashboardPeriod.hidden = editing;
+  editorContent.hidden = !editing;
+  dashboardLink.classList.toggle('active', !editing);
+  editLink.classList.toggle('active', editing);
+  dashboardLink.removeAttribute('aria-current');
+  editLink.removeAttribute('aria-current');
+  (editing ? editLink : dashboardLink).setAttribute('aria-current', 'page');
+  viewTitle.textContent = editing ? 'Editar datos' : 'Dashboard';
+  if (editing) {
+    editPeriod.value = period.value;
+    fillEditor();
+  } else {
+    renderDashboard(period.value);
+  }
+  if (mobile.matches) toggleMenu(false);
+  viewTitle.focus();
+}
+
+dashboardLink.addEventListener('click', event => {
+  event.preventDefault();
+  showView('dashboard');
+});
+editLink.addEventListener('click', () => showView('editor'));
+document.querySelector('#back-to-dashboard').addEventListener('click', () => showView('dashboard'));
+editPeriod.addEventListener('change', fillEditor);
+form.addEventListener('input', () => setFeedback());
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const values = editInputs.map(input => input.valueAsNumber);
+  if (!validValues(values)) {
+    setFeedback('Introduce números enteros no negativos y respeta el orden del embudo.', 'error');
+    return;
+  }
+  data[editPeriod.value] = values;
+  period.value = editPeriod.value;
+  renderDashboard(period.value);
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(data));
+    setFeedback('Cambios guardados correctamente.');
+  } catch {
+    setFeedback('Dashboard actualizado, pero no fue posible guardar los datos para futuras visitas.', 'warning');
+  }
+});
