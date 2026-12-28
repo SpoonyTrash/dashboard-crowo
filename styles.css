@@ -149,3 +149,17 @@ dialog p { line-height: 1.5; }
 @media (max-width: 650px) {
   .editor-fields { grid-template-columns: 1fr; }
 }
+
+/* Indicadores de tiempo */
+.metrics.time-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 14px; }
+.time-metric > div:last-child { min-width: 0; }
+.time-metric h3 { line-height: 1.3; }
+.time-metric strong { font-size: clamp(29px, 3.6vw, 44px); overflow-wrap: anywhere; }
+.editor-fields.editor-time-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 650px) {
+  .editor-fields.editor-time-fields { grid-template-columns: 1fr; }
+}
+@media (max-width: 570px) {
+  .metrics.time-metrics { grid-template-columns: 1fr; margin-top: 10px; }
+  .time-metric strong { font-size: 32px; }
+}
