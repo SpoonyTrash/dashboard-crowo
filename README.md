@@ -18,7 +18,9 @@ Visita http://localhost:8000.
 - Embudo de conversión calculado a partir de los indicadores.
 - Selector de fechas (7, 30 o 90 días) con datos simulados.
 - Diseño de pantalla completa sin marco exterior y menú lateral plegable en escritorio y móvil.
-- La navegación lateral es representativa; los demás módulos no están implementados.
+- Sección **Editar datos** para modificar los tres indicadores de cada período (7, 30 o 90 días). Valida el orden del embudo y guarda las cifras en localStorage.
+- Los datos guardados permanecen en el mismo navegador al recargar; no se comparten entre usuarios ni dispositivos.
+- Los demás módulos de navegación son representativos y no están implementados.
 
 ## Publicar en GitHub Pages
 
@@ -33,4 +35,4 @@ Visita http://localhost:8000.
 - `styles.css`: diseño y adaptación a pantallas.
 - `app.js`: filtros, métricas, menú y avisos de módulos.
 
-Los datos son ficticios. No hay autenticación, base de datos ni integración con servicios externos.
+Los datos iniciales son ficticios y se pueden editar de forma local. No hay autenticación, base de datos compartida ni integración con servicios externos.
