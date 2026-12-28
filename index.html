@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#1d2735">
   <meta name="description" content="Dashboard demo de rendimiento comercial de Nébula Estética.">
   <title>Nébula Estética | Dashboard</title>
-  <link rel="stylesheet" href="styles.css?v=3">
-  <script src="app.js?v=3" defer></script>
+  <link rel="stylesheet" href="styles.css?v=4">
+  <script src="app.js?v=4" defer></script>
 </head>
 <body>
   <svg class="icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -20,6 +20,8 @@
     <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 20v-1a7 7 0 0 1 14 0v1M15 3a4 4 0 0 1 0 8m3 3a6 6 0 0 1 4 6"/></symbol>
     <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 11.2 19a19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2 4.2 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7l.5 3.2a2 2 0 0 1-.6 2.1L7.6 10.3a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.6l3.2.5a2 2 0 0 1 1.8 2Z"/></symbol>
     <symbol id="i-calendar-check" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l4 2.5"/></symbol>
+    <symbol id="i-calendar-clock" viewBox="0 0 24 24"><path d="M7 3v4m10-4v4M3 10h18M13 21H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5"/><circle cx="18" cy="18" r="5"/><path d="M18 15.5V18l2 1"/></symbol>
     <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
     <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20H4V4h11m-5 11 1-4 8-8 3 3-8 8-4 1Zm7-10 3 3"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
@@ -85,6 +87,17 @@
               </label>
             </div>
             <p class="editor-hint">Las citas no pueden superar los contactados, ni los contactados a los leads válidos.</p>
+            <div class="editor-fields editor-time-fields">
+              <label class="editor-field" for="edit-response-time">
+                <span>Tiempo promedio de primera respuesta (s)</span>
+                <input id="edit-response-time" name="responseTime" type="number" inputmode="numeric" min="0" step="1" max="9007199254740991" required>
+              </label>
+              <label class="editor-field" for="edit-schedule-time">
+                <span>Tiempo promedio de agendamiento (s)</span>
+                <input id="edit-schedule-time" name="scheduleTime" type="number" inputmode="numeric" min="0" step="1" max="9007199254740991" required>
+              </label>
+            </div>
+            <p class="editor-hint">Introduce los tiempos en segundos. Por ejemplo, 134 s se mostrarán como 2 min 14 s.</p>
             <div class="editor-actions">
               <button class="primary-button" type="submit">Guardar cambios</button>
               <a class="secondary-button" id="back-to-dashboard" href="#dashboard">Ver dashboard</a>
@@ -108,6 +121,16 @@
           <article class="metric">
             <div class="metric-icon"><svg aria-hidden="true"><use href="#i-calendar-check"/></svg></div>
             <div><h3>Citas agendadas</h3><strong id="appointments">58</strong></div>
+          </article>
+        </section>
+        <section class="metrics time-metrics" aria-label="Tiempos promedio" aria-live="polite">
+          <article class="metric time-metric">
+            <div class="metric-icon"><svg aria-hidden="true"><use href="#i-clock"/></svg></div>
+            <div><h3>Tiempo promedio de primera respuesta</h3><strong id="response-time">18 s</strong></div>
+          </article>
+          <article class="metric time-metric">
+            <div class="metric-icon"><svg aria-hidden="true"><use href="#i-calendar-clock"/></svg></div>
+            <div><h3>Tiempo promedio de agendamiento</h3><strong id="schedule-time">2 min 14 s</strong></div>
           </article>
         </section>
         <section class="funnel" aria-labelledby="funnel-title">
