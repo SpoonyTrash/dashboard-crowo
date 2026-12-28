@@ -122,7 +122,10 @@ dialog p { line-height: 1.5; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
 
-/* Editor de indicadores */
+/* Editor de indicadores: navegación con enlaces nativos, sin depender de JS. */
+#editor-content { display: none; }
+#editor-content:target { display: block; }
+#editor-content:target ~ #dashboard-content { display: none; }
 [hidden] { display: none !important; }
 .editor-panel { max-width: 900px; background: #fff; border: 1px solid var(--border); border-radius: 13px; padding: clamp(18px, 3vw, 30px); }
 .editor-panel h2 { font-size: clamp(24px, 2.5vw, 30px); font-weight: 750; letter-spacing: -.035em; }
@@ -137,7 +140,7 @@ dialog p { line-height: 1.5; }
 .editor-note { border-top: 1px solid var(--border); padding-top: 18px; margin-top: 22px; }
 .editor-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .editor-actions .primary-button { margin-top: 0; }
-.secondary-button { padding: 10px 16px; border: 1px solid var(--border); background: #fff; color: #1d3f60; border-radius: 8px; font-weight: 600; }
+.secondary-button { display: inline-block; text-decoration: none; padding: 10px 16px; border: 1px solid var(--border); background: #fff; color: #1d3f60; border-radius: 8px; font-weight: 600; }
 .secondary-button:hover { background: #f0f6fb; }
 .editor-feedback { font-size: 14px; font-weight: 600; line-height: 1.5; color: #17683f; }
 .editor-feedback:empty { display: none; }
