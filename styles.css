@@ -121,3 +121,28 @@ dialog p { line-height: 1.5; }
   .bar-track { grid-column: 1 / -1; grid-row: 2; height: 24px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+
+/* Editor de indicadores */
+[hidden] { display: none !important; }
+.editor-panel { max-width: 900px; background: #fff; border: 1px solid var(--border); border-radius: 13px; padding: clamp(18px, 3vw, 30px); }
+.editor-panel h2 { font-size: clamp(24px, 2.5vw, 30px); font-weight: 750; letter-spacing: -.035em; }
+.editor-intro { margin-top: 8px; color: #46586a; line-height: 1.55; }
+.data-form { display: grid; gap: 20px; margin-top: 24px; }
+.editor-field { display: grid; gap: 8px; min-width: 0; font-size: 15px; font-weight: 600; }
+.editor-field input, .editor-field select { width: 100%; min-width: 0; border: 1px solid var(--border); border-radius: 8px; padding: 11px 12px; background: #f7fafc; color: #182231; font: inherit; font-weight: 500; }
+.editor-field > select { max-width: 320px; }
+.editor-field input:focus-visible, .editor-field select:focus-visible { outline: 2px solid #77bfff; outline-offset: 2px; }
+.editor-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.editor-hint, .editor-note { color: #46586a; font-size: 14px; line-height: 1.5; }
+.editor-note { border-top: 1px solid var(--border); padding-top: 18px; margin-top: 22px; }
+.editor-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.editor-actions .primary-button { margin-top: 0; }
+.secondary-button { padding: 10px 16px; border: 1px solid var(--border); background: #fff; color: #1d3f60; border-radius: 8px; font-weight: 600; }
+.secondary-button:hover { background: #f0f6fb; }
+.editor-feedback { font-size: 14px; font-weight: 600; line-height: 1.5; color: #17683f; }
+.editor-feedback:empty { display: none; }
+.editor-feedback[data-type="error"] { color: #a52b2b; }
+.editor-feedback[data-type="warning"] { color: #795300; }
+@media (max-width: 650px) {
+  .editor-fields { grid-template-columns: 1fr; }
+}
