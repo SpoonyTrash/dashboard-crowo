@@ -25,7 +25,10 @@
   </svg>
   <div class="app">
     <aside class="sidebar" id="sidebar" aria-label="Menú principal">
-      <div class="workspace-label">Nébula Estética <span>— DEMO</span></div>
+      <div class="sidebar-heading">
+        <div class="workspace-label">Nébula Estética <span>— DEMO</span></div>
+        <button class="sidebar-close" aria-label="Cerrar menú lateral" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </div>
       <nav class="navigation" aria-label="Navegación">
         <a class="nav-link active" href="#dashboard" aria-current="page"><svg aria-hidden="true"><use href="#i-grid"/></svg>Dashboard</a>
         <button class="nav-link" data-section="Conversations"><svg aria-hidden="true"><use href="#i-chat"/></svg>Conversations</button>
@@ -38,7 +41,7 @@
     <main id="dashboard">
       <header class="topbar">
         <div class="header-title">
-          <button class="menu-button" aria-label="Abrir menú" aria-controls="sidebar" aria-expanded="false"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+          <button class="menu-button" aria-label="Ocultar menú lateral" title="Ocultar menú lateral" aria-controls="sidebar" aria-expanded="true" type="button"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
           <h1>Dashboard</h1>
         </div>
         <label class="period">
