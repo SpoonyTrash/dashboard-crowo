@@ -17,12 +17,12 @@ Visita http://localhost:8000.
 - Indicadores de leads válidos, contactados y citas agendadas.
 - Embudo de conversión calculado a partir de los indicadores.
 - Selector de fechas (7, 30 o 90 días) con datos simulados.
-- Diseño adaptable y menú móvil.
+- Diseño de pantalla completa sin marco exterior y menú lateral plegable en escritorio y móvil.
 - La navegación lateral es representativa; los demás módulos no están implementados.
 
 ## Publicar en GitHub Pages
 
-1. Crea un repositorio y sube los archivos a la rama `main`.
+1. Los archivos deben estar en la rama `main`.
 2. En GitHub, abre Settings → Pages.
 3. En Build and deployment, selecciona Deploy from a branch.
 4. Elige `main` y `/(root)`, y guarda.
