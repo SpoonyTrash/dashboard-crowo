@@ -1,14 +1,20 @@
 // Valores iniciales de demostración. El almacenamiento es local al navegador.
 const defaults = {
-  7: [48, 46, 15],
-  30: [200, 196, 58],
-  90: [600, 576, 178]
+  7: [48, 46, 15, 18, 134],
+  30: [200, 196, 58, 18, 134],
+  90: [600, 576, 178, 18, 134]
 };
 const storageKey = 'crowo.dashboard.metrics.v1';
-function validValues(values) {
+function validCounts(values) {
   return Array.isArray(values) && values.length === 3 &&
     values.every(value => Number.isSafeInteger(value) && value >= 0) &&
     values[2] <= values[1] && values[1] <= values[0];
+}
+
+function validValues(values) {
+  return Array.isArray(values) && values.length === 5 &&
+    validCounts(values.slice(0, 3)) &&
+    values.slice(3).every(value => Number.isSafeInteger(value) && value >= 0);
 }
 
 function loadData() {
@@ -16,7 +22,10 @@ function loadData() {
   try {
     const saved = JSON.parse(localStorage.getItem(storageKey));
     for (const key of Object.keys(result)) {
-      if (validValues(saved?.[key])) result[key] = saved[key];
+      const values = saved?.[key];
+      if (validValues(values)) result[key] = values;
+      // Conserva los tres indicadores de las versiones anteriores.
+      else if (validCounts(values)) result[key] = [...values, ...result[key].slice(3)];
     }
   } catch {
     // Si el almacenamiento no está disponible, se usan los valores iniciales.
@@ -28,15 +37,28 @@ const data = loadData();
 const period = document.querySelector('#period');
 const metrics = ['#leads', '#contacted', '#appointments'];
 const rows = [...document.querySelectorAll('.funnel-row')];
+
+function formatDuration(seconds) {
+  const hours = Math.floor(seconds / 3600);
+  const minutes = Math.floor((seconds % 3600) / 60);
+  const remainder = seconds % 60;
+  const parts = [];
+  if (hours) parts.push(hours + ' h');
+  if (minutes) parts.push(minutes + ' min');
+  if (remainder || parts.length === 0) parts.push(remainder + ' s');
+  return parts.join(' ');
+}
 function renderDashboard(days) {
   const values = data[days] || data[30];
-  values.forEach((count, i) => {
+  values.slice(0, 3).forEach((count, i) => {
     const percentage = values[0] > 0 ? Math.round(count / values[0] * 100) : 0;
     document.querySelector(metrics[i]).textContent = count;
     rows[i].querySelector('.bar').style.setProperty('--percent', percentage + '%');
     rows[i].querySelector('.bar').setAttribute('aria-valuenow', percentage);
     rows[i].querySelector('.funnel-value').textContent = count + ' (' + percentage + '%)';
   });
+  document.querySelector('#response-time').textContent = formatDuration(values[3]);
+  document.querySelector('#schedule-time').textContent = formatDuration(values[4]);
 }
 period.addEventListener('change', () => renderDashboard(period.value));
 
@@ -107,7 +129,7 @@ const dashboardPeriod = document.querySelector('#dashboard-period');
 const viewTitle = document.querySelector('#view-title');
 const editPeriod = document.querySelector('#edit-period');
 const form = document.querySelector('#data-form');
-const editInputs = ['#edit-leads', '#edit-contacted', '#edit-appointments'].map(selector => document.querySelector(selector));
+const editInputs = ['#edit-leads', '#edit-contacted', '#edit-appointments', '#edit-response-time', '#edit-schedule-time'].map(selector => document.querySelector(selector));
 const feedback = document.querySelector('#editor-feedback');
 
 function setFeedback(message = '', type = 'success') {
@@ -160,7 +182,7 @@ form.addEventListener('submit', event => {
   event.preventDefault();
   const values = editInputs.map(input => input.valueAsNumber);
   if (!validValues(values)) {
-    setFeedback('Introduce números enteros no negativos y respeta el orden del embudo.', 'error');
+    setFeedback('Introduce números enteros no negativos, incluidos los tiempos en segundos, y respeta el orden del embudo.', 'error');
     return;
   }
   data[editPeriod.value] = values;
