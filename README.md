@@ -36,3 +36,7 @@ Visita http://localhost:8000.
 - `app.js`: filtros, métricas, menú y avisos de módulos.
 
 Los datos iniciales son ficticios y se pueden editar de forma local. No hay autenticación, base de datos compartida ni integración con servicios externos.
+
+## Abrir el editor
+
+El enlace **Editar datos** abre directamente la sección mediante `#editor-content`. Si el navegador conserva archivos antiguos tras actualizar el repositorio, realiza una recarga completa (Ctrl+F5).
